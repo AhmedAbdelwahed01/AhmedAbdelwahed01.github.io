@@ -1,37 +1,14 @@
 /* Portfolio scripts: lazy-playing videos, media toggles and privacy-friendly analytics. */
 (function () {
   // ---------- Analytics ----------
-  // Cloudflare Web Analytics: cookie-free, no personal data. Paste the site token from
-  // Cloudflare › Analytics & Logs › Web Analytics › (this site) between the quotes.
+  // Cloudflare Web Analytics: cookie-free visit counts (visitors, countries, pages, referrers).
   var CF_TOKEN = "e961c392bb4249128e3bc4e91c0b26d2";
-
-  var params = new URLSearchParams(location.search);
-  var ref = (params.get("ref") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
-
   if (CF_TOKEN) {
     var s = document.createElement("script");
     s.defer = true;
     s.src = "https://static.cloudflareinsights.com/beacon.min.js";
-    // spa:true lets the beacon count the extra "/via/<ref>" view below.
-    s.setAttribute("data-cf-beacon", JSON.stringify({ token: CF_TOKEN, spa: true }));
+    s.setAttribute("data-cf-beacon", JSON.stringify({ token: CF_TOKEN }));
     document.head.appendChild(s);
-
-    if (ref) {
-      // Tracked link (e.g. ?ref=companyname): record one extra page view at /via/<ref>,
-      // so the Paths list in Cloudflare shows which application link was opened.
-      window.addEventListener("load", function () {
-        setTimeout(function () {
-          var clean = location.pathname + location.hash;
-          try {
-            history.pushState(null, "", "/via/" + ref);
-            history.replaceState(null, "", clean);
-          } catch (e) { /* ignore */ }
-        }, 1500);
-      });
-    }
-  } else if (ref) {
-    // No token yet: just tidy the address bar.
-    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
   }
 
   // ---------- Videos: play only while visible ----------
