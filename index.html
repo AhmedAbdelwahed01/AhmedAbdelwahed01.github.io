@@ -1,1097 +1,336 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ahmed Abdelwahed| Senior Game Programmer</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            --bg-dark: #0a0a0f;
-            --bg-card: #12121a;
-            --bg-card-hover: #1a1a25;
-            --accent: #00d4ff;
-            --accent-dim: #00a8cc;
-            --accent-glow: rgba(0, 212, 255, 0.15);
-            --text-primary: #e8e8e8;
-            --text-secondary: #888;
-            --border: #2a2a35;
-            --gradient-1: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
-            --gradient-2: linear-gradient(135deg, #1a1a25 0%, #0a0a0f 100%);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-
-
-        body {
-            font-family: 'Rajdhani', sans-serif;
-            background: var(--bg-dark);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .project-media.gallery {
-            aspect-ratio: unset;
-            height: auto;
-            display: flex;
-            gap: 10px;
-            justify-content: flex-start;
-            padding: 15px;
-            overflow-x: auto;
-        }
-
-        .project-media.gallery img {
-            height: 400px;
-            width: auto;
-            object-fit: contain;
-            border-radius: 4px;
-            flex-shrink: 0;
-        }
-
-        /* Animated background grid */
-        .bg-grid {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image:
-                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 24px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 60px 24px;
-            position: relative;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .hero-tag {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 14px;
-            color: var(--accent);
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 16px;
-            opacity: 0;
-            animation: fadeInUp 0.6s ease forwards;
-        }
-
-        .hero h1 {
-            font-size: clamp(48px, 10vw, 80px);
-            font-weight: 700;
-            letter-spacing: -2px;
-            margin-bottom: 16px;
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            opacity: 0;
-            animation: fadeInUp 0.6s ease 0.1s forwards;
-            text-align: center;
-        }
-
-        .hero-subtitle {
-            font-size: clamp(20px, 4vw, 28px);
-            font-weight: 500;
-            color: var(--text-secondary);
-            margin-bottom: 32px;
-            opacity: 0;
-            animation: fadeInUp 0.6s ease 0.2s forwards;
-        }
-
-        .hero-description {
-            max-width: 600px;
-            font-size: 18px;
-            color: var(--text-secondary);
-            margin-bottom: 40px;
-            margin-left: auto;
-            margin-right: auto;
-            text-align: center;
-            opacity: 0;
-            animation: fadeInUp 0.6s ease 0.3s forwards;
-        }
-
-        .hero-links {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-            justify-content: center;
-            opacity: 0;
-            animation: fadeInUp 0.6s ease 0.4s forwards;
-        }
-
-        .hero-link {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 14px;
-            color: var(--accent);
-            text-decoration: none;
-            padding: 12px 24px;
-            border: 1px solid var(--accent);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-link::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: var(--accent);
-            transition: left 0.3s ease;
-            z-index: -1;
-        }
-
-        .hero-link:hover {
-            color: var(--bg-dark);
-        }
-
-        .hero-link:hover::before {
-            left: 0;
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            opacity: 0;
-            animation: fadeInUp 0.6s ease 0.5s forwards, bounce 2s ease infinite 1s;
-        }
-
-        .scroll-indicator svg {
-            width: 24px;
-            height: 24px;
-            stroke: var(--accent);
-        }
-
-        /* Section Styles */
-        section {
-            padding: 100px 0;
-        }
-
-        .section-header {
-            margin-bottom: 60px;
-        }
-
-        .section-tag {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 12px;
-            color: var(--accent);
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-
-        .section-title {
-            font-size: clamp(32px, 6vw, 48px);
-            font-weight: 700;
-            letter-spacing: -1px;
-        }
-
-        /* Project Cards */
-        .projects-grid {
-            display: grid;
-            gap: 32px;
-        }
-
-        .project-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 32px;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 0;
-            background: var(--gradient-1);
-            transition: height 0.4s ease;
-        }
-
-        .project-card:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--accent-dim);
-            transform: translateX(8px);
-        }
-
-        .project-card:hover::before {
-            height: 100%;
-        }
-
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .project-title {
-            font-size: 24px;
-            font-weight: 600;
-        }
-
-        .project-platforms {
-            display: flex;
-            gap: 8px;
-        }
-
-        .platform-tag {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 11px;
-            padding: 4px 10px;
-            background: rgba(0, 212, 255, 0.1);
-            color: var(--accent);
-            border: 1px solid rgba(0, 212, 255, 0.3);
-        }
-
-        .project-role {
-            font-size: 14px;
-            color: var(--accent);
-            font-weight: 500;
-            margin-bottom: 12px;
-        }
-
-        .project-description {
-            color: var(--text-secondary);
-            margin-bottom: 20px;
-            font-size: 16px;
-        }
-
-        .project-media {
-            width: 100%;
-            aspect-ratio: 16/9;
-            background: var(--bg-dark);
-            border: 1px solid var(--border);
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-secondary);
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 14px;
-            overflow: hidden;
-        }
-
-        .project-media video,
-        .project-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
-
-        .tech-tag {
-            font-size: 13px;
-            padding: 4px 12px;
-            background: var(--bg-dark);
-            color: var(--text-secondary);
-            border: 1px solid var(--border);
-        }
-
-        .project-link {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 14px;
-            color: var(--accent);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: gap 0.3s ease;
-        }
-
-        .project-link:hover {
-            gap: 12px;
-        }
-
-        .project-link svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        /* Skills Section */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-        }
-
-        .skill-category {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 28px;
-            transition: all 0.3s ease;
-        }
-
-        .skill-category:hover {
-            border-color: var(--accent-dim);
-        }
-
-        .skill-category h3 {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            color: var(--accent);
-        }
-
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .skill-item {
-            font-size: 14px;
-            padding: 6px 14px;
-            background: var(--bg-dark);
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-        }
-
-        /* Contact Section */
-        .contact-content {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .contact-content p {
-            font-size: 18px;
-            color: var(--text-secondary);
-            margin-bottom: 32px;
-        }
-
-        .contact-email {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: clamp(18px, 4vw, 28px);
-            color: var(--accent);
-            text-decoration: none;
-            display: inline-block;
-            padding: 16px 32px;
-            border: 2px solid var(--accent);
-            transition: all 0.3s ease;
-            margin-bottom: 40px;
-        }
-
-        .contact-email:hover {
-            background: var(--accent);
-            color: var(--bg-dark);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 24px;
-            justify-content: center;
-        }
-
-        .social-link {
-            color: var(--text-secondary);
-            transition: color 0.3s ease;
-        }
-
-        .social-link:hover {
-            color: var(--accent);
-        }
-
-        .social-link svg {
-            width: 28px;
-            height: 28px;
-        }
-
-        /* Footer */
-        footer {
-            padding: 40px 0;
-            text-align: center;
-            border-top: 1px solid var(--border);
-        }
-
-        footer p {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 13px;
-            color: var(--text-secondary);
-        }
-.project-media.video-embed {
-    aspect-ratio: 16/9;
-    padding: 0;
-}
-
-.project-media.video-embed iframe {
-    width: 100%;
-    height: 100%;
-    border-radius: 4px;
-}
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes bounce {
-
-            0%,
-            100% {
-                transform: translateX(-50%) translateY(0);
-            }
-
-            50% {
-                transform: translateX(-50%) translateY(10px);
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            section {
-                padding: 60px 0;
-            }
-
-            .project-card {
-                padding: 24px;
-            }
-
-            .hero {
-                padding: 40px 24px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Gamal Abdelwahed | Senior Game Programmer</title>
+<meta name="description" content="Senior Game Programmer with 8+ years in Unity, Unreal and Godot: gameplay systems, multiplayer and tools across mobile, PC, console and VR.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ahmed Gamal Abdelwahed | Senior Game Programmer">
+<meta property="og:description" content="Gameplay systems, multiplayer and tools for Unity and Unreal, across mobile, PC, console and VR.">
+<meta property="og:url" content="https://ahmedabdelwahed01.github.io/">
+<meta property="og:image" content="https://ahmedabdelwahed01.github.io/media/stranded-deep.jpg">
+<link rel="canonical" href="https://ahmedabdelwahed01.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 </head>
-
 <body>
-    <div class="bg-grid"></div>
+<div class="bg-grid"></div>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="container">
-            <p class="hero-tag">Senior Game Programmer</p>
-            <h1>Ahmed Gamal Abdelwahed </h1>
-            <p class="hero-description">
-                Specialized in building core gameplay systems from scratch.
-                Experienced across mobile, PC, and console with Unity and Unreal Engine.
-            </p>
-            <div class="hero-links">
-                <a href="https://github.com/AhmedAbdelwahed01" class="hero-link" target="_blank">GitHub</a>
-                <a href="https://www.linkedin.com/in/ahmed0001/" class="hero-link" target="_blank">LinkedIn</a>
-                <a href="mailto:ahmed.a.gamedev@gmail.com" class="hero-link">Contact</a>
-            </div>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">AHMED<b>.</b>ABDELWAHED</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#taa-games" class="hide-sm">Taa Games</a>
+      <a href="experience.html">Experience</a>
+      <a href="#skills" class="hide-sm">Skills</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="tag">Senior Game Programmer</p>
+      <h1>Ahmed Gamal Abdelwahed</h1>
+      <p class="lead">I build the systems games run on: gameplay, multiplayer and tools, in Unity, Unreal and Godot. I've shipped on Steam, PlayStation, Xbox, Google Play and the App Store, and I'm currently building and shipping games at Taa Games.</p>
+      <div class="stats">
+        <span class="stat"><b>8+ years</b>in games</span>
+        <span class="stat"><b>Unity · Unreal · Godot</b>C# · C++</span>
+        <span class="stat"><b>Mobile · PC · Console · VR</b></span>
+      </div>
+      <div class="actions">
+        <a class="btn solid" href="experience.html">Experience &amp; CV</a>
+        <a class="btn" href="https://www.linkedin.com/in/ahmed0001/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn taa" href="#taa-games">My games →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURED WORK ================= -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num">01</span><h2>Featured work</h2>
+        <p>Commercial games and apps I worked on, with what I built on each.</p>
+      </div>
+
+      <!-- Stranded Deep -->
+      <article class="feature">
+        <div class="media">
+          <video src="media/stranded-deep.mp4" poster="media/stranded-deep.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Stranded Deep console gameplay and credits"></video>
         </div>
-        <div class="scroll-indicator">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 5v14M5 12l7 7 7-7" />
-            </svg>
+        <div class="body">
+          <p class="p-meta">STARLOOP STUDIOS / MAGIC MEDIA <span class="dim">· 2021 – 2023</span></p>
+          <h3 class="p-title">Stranded Deep</h3>
+          <p class="p-text">Open-world survival game. I worked on the console release for PlayStation 4 and Xbox One.</p>
+          <ul class="p-list">
+            <li>Tracked down and fixed critical multiplayer sync bugs.</li>
+            <li>Reworked existing features to meet console requirements.</li>
+            <li>Senior Game Developer; credited in the game.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip plat">PS4</span><span class="chip plat">Xbox One</span><span class="chip plat">PC</span>
+            <span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Multiplayer</span><span class="chip">Console porting</span>
+          </div>
+          <div class="links"><a class="btn small" href="https://store.steampowered.com/app/313120/Stranded_Deep/" target="_blank" rel="noopener">Steam page</a></div>
         </div>
-    </section>
+      </article>
 
-    <!-- Projects -->
-    <section id="projects">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-tag"></p>
-                <h2 class="section-title">Projects</h2>
-            </div>
-
-            <div class="projects-grid">
-                <!-- Backpack Rumble -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Backpack Rumble</h3>
-                        <div class="project-platforms">
-                            <span class="platform-tag">Android</span>
-                            <span class="platform-tag">iOS</span>
-                        </div>
-                    </div>
-                    <p class="project-role">Core Systems Programmer @ Sandsoft Ltd</p>
-                    <div class="project-media">
-                        <video id="BPR" src="BPR.mp4" autoplay muted loop playsinline
-                            style="width: auto; height: 100%; max-width: 100%"></video>
-
-                    </div>
-                    <p class="project-description">
-                        Built the core auto-chess combat system from scratch—the grid-based battle mechanics
-                        that drive the entire game. Created a custom balancing tool that let designers tune
-                        combat variables without code changes. Scaled with the team from 2 to 12 developers
-                        over 10 months.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Unity</span>
-                        <span class="tech-tag">C#</span>
-                        <span class="tech-tag">Auto-Chess</span>
-                        <span class="tech-tag">Tool Development</span>
-                    </div>
-                    <a href="https://appmagic.rocks/google-play/backpack-rumble/com.quicksand.backpack"
-                        class="project-link" target="_blank">
-                        View on AppMagic
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Stranded Deep -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Stranded Deep</h3>
-                        <div class="project-platforms">
-                            <span class="platform-tag">PS4</span>
-                            <span class="platform-tag">Xbox One</span>
-                            <span class="platform-tag">PC</span>
-                        </div>
-                    </div>
-                    <p class="project-role">Senior Game Developer @ Starloop Studios/Magic Media</p>
-                    <div class="project-media">
-                        <video id="SDdemo" src="SD_cridets.mp4" autoplay muted loop playsinline></video>
-                        <script>
-                            document.getElementById('SDdemo').addEventListener('loadedmetadata', function () {
-                                this.playbackRate = 7;
-                                this.play();
-                            });
-
-
-                            document.getElementById('SDdemo').addEventListener('timeupdate', function () {
-                                if (this.currentTime >= 60) {
-                                    this.playbackRate = 0.5;
-                                }
-                            });
-
-                            document.getElementById('SDdemo').addEventListener('timeupdate', function () {
-                                if (this.currentTime >= 66) {
-                                    this.currentTime = 0;
-                                    this.playbackRate = 7;
-
-                                }
-                            });
-                        </script>
-
-
-                    </div>
-                    <p class="project-description">
-                        Fixed critical multiplayer sync bugs and revamped existing features for
-                        the console release. Contributed to shipping this survival game on PlayStation 4
-                        and Xbox One platforms.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Unity</span>
-                        <span class="tech-tag">C#</span>
-                        <span class="tech-tag">Multiplayer</span>
-                        <span class="tech-tag">Console Porting</span>
-                    </div>
-                    <a href="https://store.steampowered.com/app/313120/Stranded_Deep/" class="project-link"
-                        target="_blank">
-                        View on Steam
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Merge Rumble -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Merge Rumble</h3>
-                        <div class="project-platforms">
-                            <span class="platform-tag">Android</span>
-                            <span class="platform-tag">iOS</span>
-                        </div>
-                    </div>
-                    <p class="project-role">Game Programmer @ Sandsoft Ltd</p>
-                    <div class="project-media gallery">
-                        <img src="MR0.jpg" alt="Screenshot 1">
-                        <img src="MR1.jpg" alt="Screenshot 2">
-                        <img src="MR2.jpg" alt="Screenshot 3">
-                        <img src="MR3.jpg" alt="Screenshot 3">
-                        <img src="MR4.jpg" alt="Screenshot 3">
-                    </div>
-                    <p class="project-description">
-                        Built unit behavior systems using Behavior Trees and developed adaptive AI bot logic for
-                        opponents.
-                        Migrated dependency management from deprecated Zenject to a custom service locator architecture.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Mobile</span>
-                        <span class="tech-tag">Realtime Multiplayer</span>
-                        <span class="tech-tag">PVP</span>
-                        <span class="tech-tag">Game AI</span>
-                        <span class="tech-tag">Behaviour Tree</span>
-                    </div>
-                    <a href="https://appmagic.rocks/google-play/merge-rumble/com.quicksand.mergerumble"
-                        class="project-link" target="_blank">
-                        View on AppMagic
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                    </a>
-                </div>
-                <!-- Design Tool -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Auto-Chess Design Tool</h3>
-                        <div class="project-platforms">
-                            <span class="platform-tag">Internal Tool</span>
-                        </div>
-                    </div>
-                    <p class="project-role">Core Systems Programmer @ Sandsoft Ltd</p>
-                    <div class="project-media">
-                        <video id="BPR" src="BPR_Tools.mp4" autoplay muted loop playsinline
-                            style="width: auto; height: 100%; max-width: 100%"></video>
-
-                    </div>
-                    <p class="project-description">
-                        Custom Unity editor tool that enabled game designers to tune combat variables,
-                        unit stats, and battle configurations without touching code. Dramatically
-                        accelerated iteration cycles during development.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Unity Editor</span>
-                        <span class="tech-tag">C#</span>
-                        <span class="tech-tag">Custom Tools</span>
-                    </div>
-                </div>
-
-                <!-- Navigation Plugin -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">3D Flying Creature Navigation</h3>
-                        <div class="project-platforms">
-                            <span class="platform-tag">Unreal Plugin</span>
-                        </div>
-                    </div>
-                    <p class="project-role">Personal Project</p>
-                    <div class="project-media">
-                        <image id="BPR" src="flying_nav_demo.gif" autoplay muted loop playsinline
-                            style="width: auto; height: 100%; max-width: 100%"></image>
-
-                    </div>
-                    <p class="project-description">
-                        Custom Unreal Engine plugin implementing A* pathfinding for flying creatures
-                        with dynamic obstacle avoidance. Built to handle 3D navigation scenarios
-                        that standard navmesh solutions don't support.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Unreal Engine</span>
-                        <span class="tech-tag">C++</span>
-                        <span class="tech-tag">A* Pathfinding</span>
-                        <span class="tech-tag">AI Navigation</span>
-                    </div>
-                    <a href="https://github.com/AhmedAbdelwahed01/UnrealSimple3DNavigation" class="project-link"
-                        target="_blank">
-                        View on GitHub
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- TUBiT - Social Media Tycoon -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">TUBiT - Social Media Tycoon</h3>
-                        <div class="project-platforms">
-                            <span class="platform-tag">Android</span>
-                            <span class="platform-tag">iOS</span>
-                        </div>
-                    </div>
-                    <p class="project-role">Lead Programmer @ Starloop Studios</p>
-                    <div class="project-media gallery">
-                        <img src="TubitIcon.jpg" alt="App Icon" class="app-icon">
-                        <img src="Tubit0.jpg" alt="Screenshot 2">
-                        <img src="Tubit1.jpg" alt="Screenshot 3">
-                    </div>
-                    <p class="project-description">
-                        Led development from prototype to release, orchestrating collaboration between design,
-                        art, and programming teams. Established CI/CD pipelines automating iOS and Android delivery.
-                        Built backend services, customization system, shop,
-                        and IAP integration. Managed publishing for both platforms.
-
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Unity</span>
-                        <span class="tech-tag">C#</span>
-                        <span class="tech-tag">Mobile</span>
-                        <span class="tech-tag">Backend</span>
-                        <span class="tech-tag">CI/CD</span>
-                        <span class="tech-tag">Publishing</span>
-                    </div>
-                    <a href="https://appmagic.rocks/google-play/tubit-social-media-tycoon/com.glassfurnace.tubex" class="project-link" target="_blank">
-                        View on AppMagic
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- CanterVR -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">CanterVR</h3>
-                        <div class="project-platforms">
-                            <span class="platform-tag">Android</span>
-                            <span class="platform-tag">iOS</span>
-                            <span class="platform-tag">OculusQuest</span>
-                        </div>
-                    </div>
-                    <p class="project-role">Unity Developer @ Imagine better solutions</p>
-                    <div class="project-media">
-                        <video id="CV1" src="CV1.mp4" autoplay muted loop playsinline></video>
-                        <script>
-                            document.getElementById('CV1').addEventListener('loadedmetadata', function () {
-                                this.playbackRate = 1.2;
-                                this.play();
-                            });
-                        </script>
-
-
-                    </div>
-                    <p class="project-description">
-                        Built native iOS plugins for Unity to integrate the RealVNC SDK (Objective-C), enabling remote
-                        desktop access within VR experiences.
-                        Developed a custom input system plugin mapping native iOS keyboard and mouse to Unity's new
-                        Input System.
-                    </p>
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Unity</span>
-                        <span class="tech-tag">C#</span>
-                        <span class="tech-tag">Objective-C</span>
-                        <span class="tech-tag">Native plugins</span>
-                    </div>
-                    <a href="https://www.cantervr.com/" class="project-link" target="_blank">
-                        App Website
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                    </a>
-                </div>
-                <!--Standard AI -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Standard AI</h3>
-                        <div class="project-platforms">
-                            <span class="platform-tag">WebGL</span>
-                        </div>
-                    </div>
-                    <p class="project-role">Freelance Unity Developer</p>
-                    <div class="project-media gallery">
-                        <img src="StandardAI.jpg" alt="Screenshot 1">
-
-                    </div>
-                    <ul class="project-description-list">
-                        <li>Built a Unity plugin wrapping Auth0 REST API for seamless C# integration</li>
-                        <li>Developed native WebGL plugin enabling clipboard sharing between Unity and web apps</li>
-                        <li>Revamped UI screens using clean MVP architecture</li>
-                    </ul>
-                    <div class="project-tech">
-                        <span class="tech-tag">Unity</span>
-                        <span class="tech-tag">C#</span>
-                        <span class="tech-tag">WebGL</span>
-                        <span class="tech-tag">JS</span>
-                        <span class="tech-tag">Backend</span>
-                        <span class="tech-tag">UI</span>
-                        <span class="tech-tag">Native plugin</span>
-                    </div>
-                    <a href="https://standard.ai/" class="project-link" target="_blank">
-                        Product Website
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                    </a>
-                </div>
-                <!--Magic Letters -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Magic Letters</h3>
-                        <div class="project-platforms">
-                            <span class="platform-tag">Android</span>
-                            <span class="platform-tag">iOS</span>
-                        </div>
-                    </div>
-                    <p class="project-role">Game Developer @ Epic Systems Digital Solutions</p>
-                    <div class="project-media gallery">
-                        <img src="ML1.jpg" alt="Screenshot 1">
-                        <img src="ML2.jpg" alt="Screenshot 2">
-                        <img src="ML3.jpg" alt="Screenshot 3">
-                    </div>
-                    <p class="project-description">
-                        Led development from prototype to release, coordinating design and art teams.
-                        Built a streaming pipeline using Addressables with AWS CDN for optimized asset delivery.
-                        Integrated backend services, IAP with server-side validation, and managed publishing for iOS and
-                        Android.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Unity</span>
-                        <span class="tech-tag">C#</span>
-                        <span class="tech-tag">AR</span>
-                        <span class="tech-tag">ML/OpenCV</span>
-                        <span class="tech-tag">Mobile</span>
-                        <span class="tech-tag">Backend</span>
-                        <span class="tech-tag">Addressables</span>
-                        <span class="tech-tag">Publishing</span>
-                    </div>
-                    <a href="https://www.magic-letters.com/index-en.html" class="project-link" target="_blank">
-                        Game Website
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                    </a>
-                </div>
-
-                <!--Epic Mar -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Epic Mar</h3>
-                        <div class="project-platforms">
-                            <span class="platform-tag">Android</span>
-                            <span class="platform-tag">iOS</span>
-                        </div>
-                    </div>
-                    <p class="project-role">Game Developer @ Epic Systems Digital Solutions</p>
-                    <div class="project-media gallery">
-                        <img src="EM1.jpg" alt="Screenshot 1">
-                        <img src="EM2.jpg" alt="Screenshot 2">
-                    </div>
-                    <p class="project-description">
-                        AR application for organizations to dynamically augment image targets with UI elements,
-                        videos, and 3D models. Migrated the app from native iOS/Android to a cross-platform
-                        Unity solution using Vuforia SDK.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Unity</span>
-                        <span class="tech-tag">C#</span>
-                        <span class="tech-tag">AR</span>
-                        <span class="tech-tag">Mobile</span>
-                        <span class="tech-tag">Backend</span>
-                        <span class="tech-tag">AssetBundles</span>
-                        <span class="tech-tag">Publishing</span>
-                    </div>
-                    <a href="https://apps.apple.com/sa/app/epic-mar/id535122470" class="project-link" target="_blank">
-                        Appstore
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                    </a>
-                </div>
-
-
-                <!-- .erth -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">.erth</h3>
-                        <div class="project-platforms">
-                            <span class="platform-tag">Windows</span>
-                            <span class="platform-tag">Mac</span>
-                            <span class="platform-tag">Linux</span>
-                            <span class="platform-tag">NFT Platform</span>
-                            <span class="platform-tag">Deprecated</span>
-                        </div>
-                    </div>
-                    <p class="project-role">Senior Game Developer @Starloop Studios</p>
-                    <div class="project-media" style="height: 80px; background: var(--bg-card);">
-                        <p style="color: var(--text-secondary); font-size: 14px;">Assets under NDA</p>
-                    </div>
-                    <p class="project-description">
-                        NFT-based platform where creators could build experiences, publish them, and sell virtual land.
-                        Designed the initial architecture for the Experience Builder and developed the full asset
-                        pipeline—GLTF
-                        importing, encryption, and runtime dynamic loading.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Unity</span>
-                        <span class="tech-tag">C#</span>
-                        <span class="tech-tag">GLTF Pipeline</span>
-                        <span class="tech-tag">Runtime Asset Loading</span>
-                        <span class="tech-tag">Encryption</span>
-                        <span class="tech-tag">Systems Architect</span>
-
-                    </div>
-                </div>
-            </div>
+      <!-- Backpack Rumble -->
+      <article class="feature">
+        <div class="media portrait">
+          <video id="bpr" src="media/backpack-rumble.mp4" poster="media/backpack-rumble.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Backpack Rumble gameplay"></video>
         </div>
-
-    </section>
-
-
-    <!-- Skills -->
-    <section id="skills">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-tag">// Tech Stack</p>
-                <h2 class="section-title">Skills</h2>
-            </div>
-
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Game Engines</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">Unity (C#)</span>
-                        <span class="skill-item">Unreal Engine (C++)</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3>Languages</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">C#</span>
-                        <span class="skill-item">C/C++</span>
-                        <span class="skill-item">CUDA C++</span>
-                        <span class="skill-item">Java</span>
-                        <span class="skill-item">Python</span>
-                        <span class="skill-item">Objective-C</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3>Multiplayer & Backend</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">Photon</span>
-                        <span class="skill-item">EOS</span>
-                        <span class="skill-item">PlayFab</span>
-                        <span class="skill-item">Firebase</span>
-                        <span class="skill-item">AWS-Azure-GCP</span>
-                        <span class="skill-item">Dedicated Servers</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3>AR / VR</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">AR Foundation</span>
-                        <span class="skill-item">ARCore</span>
-                        <span class="skill-item">ARKit</span>
-                        <span class="skill-item">Oculus Quest</span>
-                        <span class="skill-item">HTC Vive</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3>Tools & Pipeline</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">Git</span>
-                        <span class="skill-item">Perforce</span>
-                        <span class="skill-item">CI/CD</span>
-                        <span class="skill-item">Jira</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3>Other</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">Computer Vision / OpenCV</span>
-                        <span class="skill-item">TensorFlow</span>
-                        <span class="skill-item">Embeded Systems Development</span>
-                    </div>
-                </div>
-            </div>
+        <div class="body">
+          <p class="p-meta">SANDSOFT <span class="dim">· 2023 – 2025</span></p>
+          <h3 class="p-title">Backpack Rumble</h3>
+          <p class="p-text">Mobile PvP auto-battler. I built its core from the ground up as the team grew from 2 to 12 developers.</p>
+          <ul class="p-list">
+            <li>The auto-chess combat system: grid battle logic, unit interactions and combat resolution.</li>
+            <li>Multiplayer matchmaking and battle synchronisation for competitive PvP.</li>
+            <li>A balancing tool so designers tune units and battles without code.</li>
+          </ul>
+          <div class="toggle" data-toggle="bpr" role="group" aria-label="Choose video">
+            <button type="button" aria-pressed="true" data-src="media/backpack-rumble.mp4" data-poster="media/backpack-rumble.jpg">Gameplay</button>
+            <button type="button" aria-pressed="false" data-src="media/backpack-rumble-tool.mp4" data-poster="media/backpack-rumble-tool.jpg">Balancing tool</button>
+          </div>
+          <div class="chips">
+            <span class="chip plat">Android</span><span class="chip plat">iOS</span>
+            <span class="chip">Unity</span><span class="chip">C#</span><span class="chip">PvP</span><span class="chip">Editor tools</span><span class="chip">CI/CD</span>
+          </div>
+          <div class="links"><a class="btn small" href="https://appmagic.rocks/google-play/backpack-rumble/com.quicksand.backpack" target="_blank" rel="noopener">Store data (AppMagic)</a></div>
         </div>
-    </section>
+      </article>
 
-    <!-- Contact -->
-    <section id="contact">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-tag">// Let's Connect</p>
-                <h2 class="section-title">Contact</h2>
-            </div>
-
-            <div class="contact-content">
-                <p>
-                    Whether you have a question or just want to say hi, I'll get back to you.
-                </p>
-                <a href="mailto:ahmed.a.gamedev@gmail.com" class="contact-email"
-                    onclick="navigator.clipboard.writeText('ahmed.a.gamedev@gmail.com'); alert('Email copied!'); return true;">
-                    ahmed.a.gamedev@gmail.com
-                </a>
-                <div class="social-links">
-                    <a href="https://github.com/AhmedAbdelwahed01" class="social-link" target="_blank"
-                        aria-label="GitHub">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                        </svg>
-                    </a>
-                    <a href="https://www.linkedin.com/in/ahmed0001/" class="social-link" target="_blank"
-                        aria-label="LinkedIn">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                        </svg>
-                    </a>
-                    <a href="https://gitlab.com/AhmedAbdelwahed01" class="social-link" target="_blank"
-                        aria-label="GitLab">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0 1 18.6 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.51L23 13.45a.84.84 0 0 1-.35.94z" />
-                        </svg>
-                    </a>
-                </div>
-            </div>
+      <!-- Merge Rumble -->
+      <article class="feature">
+        <div class="media">
+          <div class="gallery">
+            <img src="media/merge-rumble-0.jpg" alt="Merge Rumble main menu" loading="lazy">
+            <img src="media/merge-rumble-1.jpg" alt="Merge Rumble battle" loading="lazy">
+            <img src="media/merge-rumble-2.jpg" alt="Merge Rumble units" loading="lazy">
+            <img src="media/merge-rumble-3.jpg" alt="Merge Rumble merging units" loading="lazy">
+            <img src="media/merge-rumble-4.jpg" alt="Merge Rumble results" loading="lazy">
+          </div>
         </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <p>© 2026 Ahmed Gamal Abdelwahed. Built with code and coffee.</p>
+        <div class="body">
+          <p class="p-meta">SANDSOFT <span class="dim">· 2023 – 2025</span></p>
+          <h3 class="p-title">Merge Rumble</h3>
+          <p class="p-text">Real-time multiplayer merge-and-battle game for mobile.</p>
+          <ul class="p-list">
+            <li>Unit behaviour with behaviour trees, plus adaptive bots that react to how the player plays.</li>
+            <li>Replaced the deprecated Zenject DI with a lean custom service locator.</li>
+            <li>Part of a shared Unity framework that standardised architecture across the team.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip plat">Android</span><span class="chip plat">iOS</span>
+            <span class="chip">Unity</span><span class="chip">Realtime multiplayer</span><span class="chip">Game AI</span><span class="chip">Behaviour trees</span>
+          </div>
+          <div class="links"><a class="btn small" href="https://appmagic.rocks/google-play/merge-rumble/com.quicksand.mergerumble" target="_blank" rel="noopener">Store data (AppMagic)</a></div>
         </div>
-    </footer>
+      </article>
 
+      <!-- TUBiT -->
+      <article class="feature">
+        <div class="media">
+          <div class="gallery wide">
+            <img src="media/tubit-0.jpg" alt="TUBiT gameplay" loading="lazy">
+            <img src="media/tubit-1.jpg" alt="TUBiT customisation" loading="lazy">
+          </div>
+        </div>
+        <div class="body">
+          <p class="p-meta">STARLOOP STUDIOS <span class="dim">· 2021 – 2023</span></p>
+          <h3 class="p-title">TUBiT – Social Media Tycoon</h3>
+          <p class="p-text">Mobile tycoon game. I led it from prototype to release as lead programmer.</p>
+          <ul class="p-list">
+            <li>Coordinated design, art and programming through to launch.</li>
+            <li>Built the backend services, customisation, in-game shop and IAP.</li>
+            <li>Set up CI/CD for iOS and Android and managed publishing on both stores.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip plat">Android</span><span class="chip plat">iOS</span>
+            <span class="chip">Unity</span><span class="chip">Backend</span><span class="chip">IAP</span><span class="chip">CI/CD</span><span class="chip">Publishing</span>
+          </div>
+          <div class="links"><a class="btn small" href="https://appmagic.rocks/google-play/tubit-social-media-tycoon/com.glassfurnace.tubex" target="_blank" rel="noopener">Store data (AppMagic)</a></div>
+        </div>
+      </article>
+
+      <!-- Magic Letters -->
+      <article class="feature">
+        <div class="media">
+          <div class="gallery">
+            <img src="media/magic-letters-1.jpg" alt="Magic Letters AR scene" loading="lazy">
+            <img src="media/magic-letters-2.jpg" alt="Magic Letters letter cards" loading="lazy">
+            <img src="media/magic-letters-3.jpg" alt="Magic Letters mini game" loading="lazy">
+          </div>
+        </div>
+        <div class="body">
+          <p class="p-meta">EPIC SYSTEMS <span class="dim">· 2019 – 2021 · SOLE DEVELOPER</span></p>
+          <h3 class="p-title">Magic Letters</h3>
+          <p class="p-text">AR learning app for children. I was its only developer for more than two years and took it from development through release and live updates.</p>
+          <ul class="p-list">
+            <li>Built the AR experience end to end, with computer-vision R&amp;D for new interactions.</li>
+            <li>Content streaming with Addressables from an AWS CDN, so new letters and lessons ship without an app update.</li>
+            <li>Backend and in-app purchases with server-side receipt validation; ran Android and iOS publishing and store listings.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip plat">Android</span><span class="chip plat">iOS</span>
+            <span class="chip">Unity</span><span class="chip">AR</span><span class="chip">OpenCV</span><span class="chip">Addressables</span><span class="chip">AWS</span><span class="chip">IAP</span>
+          </div>
+          <div class="links"><a class="btn small" href="https://www.magic-letters.com/index-en.html" target="_blank" rel="noopener">Website</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= TAA GAMES ================= -->
+  <section id="taa-games" class="taa-band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num">02</span><h2>Taa Games</h2>
+        <p>Games I've built and shipped at Taa Games.</p>
+      </div>
+      <div class="taa-intro">
+        <p>At Taa Games I take games from idea to launch: gameplay, rendering, online services and leaderboards, store release and live updates. The studio also takes on development work for other teams: Unity, Unreal, Godot and multiplayer.</p>
+        <img src="media/taa-icon.svg" alt="Taa Games logo" width="132" height="132">
+      </div>
+
+      <div class="grid3">
+        <article class="card">
+          <div class="thumb"><img src="media/3dmind.jpg" alt="3DMind: Spin it. Swap it. Solve it." loading="lazy"></div>
+          <div class="body">
+            <span class="badge live">Live on Google Play</span>
+            <h3 class="p-title">3DMind</h3>
+            <p class="p-text">3D block puzzle, rebuilt in 2026 from my 2020 original: Unity 6 with URP, 150 levels including procedurally built shapes, daily puzzles, Time Rush and online leaderboards.</p>
+            <div class="chips"><span class="chip plat">Android</span><span class="chip">Unity 6</span><span class="chip">Cloudflare Workers</span><span class="chip">Play Games</span></div>
+            <div class="links"><a class="btn small" href="https://play.google.com/store/apps/details?id=com.ITensorGames.ThreeDMind" target="_blank" rel="noopener">Google Play</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="media/splitbite.jpg" alt="Splitbite title screen" loading="lazy"></div>
+          <div class="body">
+            <span class="badge play">Play in browser</span>
+            <h3 class="p-title">Splitbite</h3>
+            <p class="p-text">Endless merge shooter: your shot eats equal numbers and doubles, and splits in half on every wall hit. Built for the web with React Three Fiber.</p>
+            <div class="chips"><span class="chip plat">Web</span><span class="chip plat">Mobile</span><span class="chip">React Three Fiber</span><span class="chip">Vite</span></div>
+            <div class="links"><a class="btn small" href="https://splitbite.taagames.com" target="_blank" rel="noopener">Play now</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://imgs.crazygames.com/humans-vs-ai-unu_16x9/20261207154727/humans-vs-ai-unu_16x9-cover.png?metadata=none&amp;quality=85&amp;width=800&amp;height=450&amp;fit=crop" alt="Humans VS AI cover" loading="lazy"></div>
+          <div class="body">
+            <span class="badge play">Play in browser</span>
+            <h3 class="p-title">Humans VS AI</h3>
+            <p class="p-text">3D auto battler: buy units, place them on the grid, merge copies to rank them up, and watch humans and AI fight it out.</p>
+            <div class="chips"><span class="chip plat">Web</span><span class="chip plat">Mobile</span><span class="chip">Godot</span></div>
+            <div class="links"><a class="btn small" href="https://www.crazygames.com/game/humans-vs-ai-unu" target="_blank" rel="noopener">Play on CrazyGames</a></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="hire">
+        <div>
+          <h3>Need a hand with your game?</h3>
+          <p>Taa Games takes on Unity, Unreal and Godot development, multiplayer and tools, for whole projects or a few features.</p>
+        </div>
+        <a class="btn taa" href="https://taagames.com/#contact" target="_blank" rel="noopener">Contact Taa Games →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MORE WORK ================= -->
+  <section id="more">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="num">03</span><h2>More work</h2>
+        <p>AR, VR, tools and plugins from earlier roles and freelance work.</p>
+      </div>
+      <div class="grid3">
+        <article class="card">
+          <div class="thumb"><video src="media/cantervr.mp4" poster="media/cantervr.jpg" muted loop playsinline preload="none" data-autoplay aria-label="CanterVR demo"></video></div>
+          <div class="body">
+            <p class="p-meta">IMAGINE BETTER SOLUTIONS <span class="dim">· 2021</span></p>
+            <h3 class="p-title">CanterVR</h3>
+            <p class="p-text">Remote desktop in VR. Native iOS plugins wrapping the RealVNC SDK, and an input plugin mapping keyboard and mouse to Unity's Input System.</p>
+            <div class="chips"><span class="chip plat">Quest</span><span class="chip plat">iOS</span><span class="chip plat">Android</span><span class="chip">Objective-C</span><span class="chip">Native plugins</span></div>
+            <div class="links"><a class="btn small" href="https://www.cantervr.com/" target="_blank" rel="noopener">Website</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><video src="media/flying-navigation.mp4" poster="media/flying-navigation.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Flying creature navigation demo"></video></div>
+          <div class="body">
+            <p class="p-meta">PERSONAL · OPEN SOURCE</p>
+            <h3 class="p-title">3D Flying Navigation</h3>
+            <p class="p-text">Unreal Engine plugin: A* pathfinding in 3D space with dynamic obstacle avoidance for flying creatures.</p>
+            <div class="chips"><span class="chip">Unreal Engine</span><span class="chip">C++</span><span class="chip">A*</span><span class="chip">AI navigation</span></div>
+            <div class="links"><a class="btn small" href="https://github.com/AhmedAbdelwahed01/UnrealSimple3DNavigation" target="_blank" rel="noopener">GitHub</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb contain"><div class="gallery"><img src="media/epic-mar-1.jpg" alt="Epic Mar AR app" loading="lazy"><img src="media/epic-mar-2.jpg" alt="Epic Mar image targets" loading="lazy"></div></div>
+          <div class="body">
+            <p class="p-meta">EPIC SYSTEMS <span class="dim">· 2019 – 2021</span></p>
+            <h3 class="p-title">Epic Mar</h3>
+            <p class="p-text">AR platform for organisations to augment image targets with UI, video and 3D. Migrated from native to Unity with Vuforia.</p>
+            <div class="chips"><span class="chip plat">Android</span><span class="chip plat">iOS</span><span class="chip">Vuforia</span><span class="chip">AssetBundles</span></div>
+            <div class="links"><a class="btn small" href="https://apps.apple.com/us/app/epic-mar/id535122470" target="_blank" rel="noopener">App Store</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="media/standard-ai.jpg" alt="Standard AI web app" loading="lazy"></div>
+          <div class="body">
+            <p class="p-meta">FREELANCE <span class="dim">· 2021</span></p>
+            <h3 class="p-title">Standard AI</h3>
+            <p class="p-text">Unity plugin wrapping the Auth0 REST API, a WebGL clipboard plugin, and a UI rework to MVP.</p>
+            <div class="chips"><span class="chip plat">WebGL</span><span class="chip">Unity</span><span class="chip">JavaScript</span><span class="chip">REST</span></div>
+            <div class="links"><a class="btn small" href="https://standard.ai/" target="_blank" rel="noopener">Website</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <p class="p-meta">STARLOOP STUDIOS <span class="dim">· 2021 – 2023</span></p>
+            <h3 class="p-title">.erth</h3>
+            <p class="p-text">Platform for building and publishing virtual experiences. I designed the Experience Builder architecture and its asset pipeline: GLTF import, encryption and runtime loading.</p>
+            <div class="chips"><span class="chip plat">Windows</span><span class="chip plat">macOS</span><span class="chip plat">Linux</span><span class="chip">Architecture</span><span class="chip">GLTF</span></div>
+            <p class="p-text" style="color:var(--muted);font-size:15px">Discontinued project; media under NDA.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><span class="num">04</span><h2>Skills</h2></div>
+      <div class="skills">
+        <div class="skill"><h3>Engines</h3><div class="chips"><span class="chip plat">Unity (C#)</span><span class="chip plat">Unreal Engine (C++, Blueprint)</span><span class="chip">Godot</span></div></div>
+        <div class="skill"><h3>Gameplay</h3><div class="chips"><span class="chip">Core systems</span><span class="chip">Combat</span><span class="chip">Game AI</span><span class="chip">Behaviour trees</span><span class="chip">UI</span><span class="chip">Editor tools</span></div></div>
+        <div class="skill"><h3>Multiplayer &amp; backend</h3><div class="chips"><span class="chip">Photon</span><span class="chip">EOS</span><span class="chip">PlayFab</span><span class="chip">Firebase</span><span class="chip">Dedicated servers</span><span class="chip">REST</span><span class="chip">Cloudflare Workers</span></div></div>
+        <div class="skill"><h3>Platforms</h3><div class="chips"><span class="chip">PlayStation</span><span class="chip">Xbox</span><span class="chip">PC</span><span class="chip">Android</span><span class="chip">iOS</span><span class="chip">WebGL</span><span class="chip">Quest</span></div></div>
+        <div class="skill"><h3>AR / VR</h3><div class="chips"><span class="chip">AR Foundation</span><span class="chip">ARCore</span><span class="chip">ARKit</span><span class="chip">Vuforia</span><span class="chip">Oculus Quest</span><span class="chip">HTC Vive</span></div></div>
+        <div class="skill"><h3>CI/CD &amp; pipeline</h3><div class="chips"><span class="chip">GitHub Actions</span><span class="chip">Azure Pipelines</span><span class="chip">GitLab CI</span><span class="chip">Unity Build Automation</span><span class="chip">Godot export CI</span><span class="chip">Git</span><span class="chip">Perforce</span><span class="chip">Store publishing</span><span class="chip">Native plugins</span><span class="chip">Jira</span></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a class="btn small" href="https://www.linkedin.com/in/ahmed0001/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn small" href="https://github.com/AhmedAbdelwahed01" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn small" href="https://gitlab.com/AhmedAbdelwahed01" target="_blank" rel="noopener">GitLab</a>
+      <a class="btn small taa" href="https://taagames.com" target="_blank" rel="noopener">Taa Games</a>
+    </div>
+    <p class="foot-note">© 2026 Ahmed Gamal Abdelwahed. This site counts visits with Cloudflare Web Analytics, which uses no cookies and stores no personal data.</p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
 </body>
-
 </html>
