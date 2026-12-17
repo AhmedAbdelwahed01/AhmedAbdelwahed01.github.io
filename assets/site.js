@@ -3,7 +3,7 @@
   // ---------- Analytics ----------
   // Cloudflare Web Analytics: cookie-free, no personal data. Paste the site token from
   // Cloudflare › Analytics & Logs › Web Analytics › (this site) between the quotes.
-  var CF_TOKEN = "";
+  var CF_TOKEN = "e961c392bb4249128e3bc4e91c0b26d2";
 
   var params = new URLSearchParams(location.search);
   var ref = (params.get("ref") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
